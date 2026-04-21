@@ -12,6 +12,7 @@ import {
 import { useMemo, useState } from "react";
 import { computeProductMetrics } from "./metrics";
 import { useInventory } from "./InventoryContext";
+import { t } from "./i18n";
 import { stitch } from "./stitchTokens";
 import { MetricCards } from "./components/MetricCards";
 import { ProductDialog } from "./components/ProductDialog";
@@ -48,7 +49,7 @@ export default function App() {
       >
         <Stack spacing={2} sx={{ alignItems: "center" }}>
           <CircularProgress sx={{ color: stitch.primaryContainer }} />
-          <Typography sx={{ color: stitch.outline }}>加载本地数据...</Typography>
+          <Typography sx={{ color: stitch.outline }}>{t("loadingLocalData")}</Typography>
         </Stack>
       </Box>
     );
@@ -85,7 +86,7 @@ export default function App() {
       >
         {!selected ? (
           <Stack spacing={2} sx={{ alignItems: "center", justifyContent: "center", py: 12 }}>
-            <Typography sx={{ color: stitch.outline }}>还没有商品</Typography>
+            <Typography sx={{ color: stitch.outline }}>{t("noProductsYet")}</Typography>
             <Button
               onClick={() => setProductDialog({ open: true, edit: null })}
               sx={{
@@ -98,7 +99,7 @@ export default function App() {
                 "&:hover": { bgcolor: stitch.primaryContainer, opacity: 0.9 },
               }}
             >
-              添加第一个商品
+              {t("addFirstProduct")}
             </Button>
           </Stack>
         ) : (
@@ -150,15 +151,15 @@ export default function App() {
         onClose={() => setDeleteId(null)}
         slotProps={{ paper: { sx: { borderRadius: "12px" } } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, color: stitch.onSurface }}>删除商品？</DialogTitle>
+        <DialogTitle sx={{ fontWeight: 800, color: stitch.onSurface }}>{t("deleteProductTitle")}</DialogTitle>
         <DialogContent>
           <Typography sx={{ color: stitch.onSurfaceVariant }}>
-            将同时删除该商品的进销记录。此操作不可撤销。
+            {t("deleteProductConfirm")}
           </Typography>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
           <Button onClick={() => setDeleteId(null)} sx={{ color: stitch.outline }}>
-            取消
+            {t("cancel")}
           </Button>
           <Button
             variant="contained"
@@ -173,7 +174,7 @@ export default function App() {
               "&:hover": { bgcolor: stitch.error, opacity: 0.9 },
             }}
           >
-            删除
+            {t("delete")}
           </Button>
         </DialogActions>
       </Dialog>

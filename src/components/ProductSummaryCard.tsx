@@ -1,5 +1,6 @@
 import { Box, IconButton, Stack, Typography } from "@mui/material";
 import { formatCny2 } from "../format";
+import { t } from "../i18n";
 import type { Product } from "../types";
 import { stitch } from "../stitchTokens";
 import { StitchIcon } from "./StitchIcon";
@@ -32,7 +33,7 @@ export function ProductSummaryCard({
                 onClick={onEdit}
                 size="small"
                 sx={{ color: stitch.outline, "&:hover": { color: stitch.primary, bgcolor: "transparent" } }}
-                aria-label="编辑"
+                aria-label={t("editAria")}
               >
                 <StitchIcon name="edit" size={20} />
               </IconButton>
@@ -40,7 +41,7 @@ export function ProductSummaryCard({
                 onClick={onDelete}
                 size="small"
                 sx={{ color: stitch.outline, "&:hover": { color: stitch.error, bgcolor: "transparent" } }}
-                aria-label="删除"
+                aria-label={t("deleteAria")}
               >
                 <StitchIcon name="delete" size={20} />
               </IconButton>
@@ -78,7 +79,7 @@ export function ProductSummaryCard({
                   mb: 0.5,
                 }}
               >
-                零售价
+                {t("retailPrice")}
               </Typography>
               <Typography
                 sx={{
@@ -102,7 +103,7 @@ export function ProductSummaryCard({
                   mb: 0.5,
                 }}
               >
-                单位成本
+                {t("unitCost")}
               </Typography>
               <Typography
                 sx={{
@@ -126,7 +127,7 @@ export function ProductSummaryCard({
                   mb: 0.5,
                 }}
               >
-                当前库存
+                {t("currentStock")}
               </Typography>
               <Typography
                 sx={{
@@ -136,7 +137,7 @@ export function ProductSummaryCard({
                   color: stitch.secondary,
                 }}
               >
-                {product.stock} 件
+                {product.stock} {t("unitSuffix")}
               </Typography>
             </Box>
           </Box>

@@ -4,9 +4,9 @@
   "version": "1.0.0",
   "identifier": "com.pc202402041505.inventory",
   "build": {
-    "beforeDevCommand": "npm run dev",
+    "beforeDevCommand": "npm run dev:zh",
     "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "npm run build",
+    "beforeBuildCommand": "npm run build:web:zh",
     "frontendDist": "../dist"
   },
   "app": {

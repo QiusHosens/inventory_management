@@ -1,5 +1,6 @@
 import { Box, Stack, Typography } from "@mui/material";
 import { formatCny, formatTrendPct } from "../format";
+import { t } from "../i18n";
 import type { ProductMetrics } from "../metrics";
 import { stitch } from "../stitchTokens";
 import { StitchIcon } from "./StitchIcon";
@@ -51,7 +52,7 @@ export function MetricCards({ m }: { m: ProductMetrics }) {
               color: stitch.outline,
             }}
           >
-            累计入库 (进项)
+            {t("metricInbound")}
           </Typography>
         </Stack>
         <Typography sx={{ fontSize: "1.45rem", fontWeight: 900, fontVariantNumeric: "tabular-nums", color: stitch.onSurface }}>
@@ -63,7 +64,7 @@ export function MetricCards({ m }: { m: ProductMetrics }) {
             sx={{ fontSize: 14, color: stitch.onSecondaryContainer }}
           />
           <Typography sx={{ fontSize: "10px", fontWeight: 600, color: stitch.onSecondaryContainer }}>
-            较上月 {formatTrendPct(inboundTrend)}
+            {t("metricVsLastMonth", { pct: formatTrendPct(inboundTrend) })}
           </Typography>
         </Stack>
       </Box>
@@ -103,7 +104,7 @@ export function MetricCards({ m }: { m: ProductMetrics }) {
               color: stitch.outline,
             }}
           >
-            累计销售 (销项)
+            {t("metricSales")}
           </Typography>
         </Stack>
         <Typography sx={{ fontSize: "1.45rem", fontWeight: 900, fontVariantNumeric: "tabular-nums", color: stitch.onSurface }}>
@@ -124,7 +125,7 @@ export function MetricCards({ m }: { m: ProductMetrics }) {
               color: salesTrend != null && salesTrend < 0 ? stitch.onErrorContainer : stitch.onSecondaryContainer,
             }}
           >
-            较上月 {formatTrendPct(salesTrend)}
+            {t("metricVsLastMonth", { pct: formatTrendPct(salesTrend) })}
           </Typography>
         </Stack>
       </Box>
@@ -164,14 +165,14 @@ export function MetricCards({ m }: { m: ProductMetrics }) {
               color: stitch.outline,
             }}
           >
-            预估毛利
+            {t("metricGrossProfit")}
           </Typography>
         </Stack>
         <Typography sx={{ fontSize: "1.45rem", fontWeight: 900, fontVariantNumeric: "tabular-nums", color: stitch.onSurface }}>
           {formatCny(m.grossProfitThisMonth)}
         </Typography>
         <Typography sx={{ fontSize: "10px", fontWeight: 600, color: stitch.outline, mt: 0.5 }}>
-          本月统计
+          {t("metricThisMonth")}
         </Typography>
       </Box>
 
@@ -208,14 +209,14 @@ export function MetricCards({ m }: { m: ProductMetrics }) {
               color: "rgba(254, 252, 255, 0.7)",
             }}
           >
-            可用库存
+            {t("metricAvailableStock")}
           </Typography>
         </Stack>
         <Typography sx={{ fontSize: "1.45rem", fontWeight: 900, fontVariantNumeric: "tabular-nums" }}>
           {m.stock}
         </Typography>
         <Typography sx={{ fontSize: "10px", fontWeight: 600, color: "rgba(254, 252, 255, 0.7)", mt: 0.5 }}>
-          现货即时数据
+          {t("metricStockNow")}
         </Typography>
       </Box>
     </Box>

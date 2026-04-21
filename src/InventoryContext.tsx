@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { normalizeTxDate } from "./dates";
+import { t } from "./i18n";
 import { normalizeInventoryState } from "./normalize";
 import { loadFromDisk, saveToDisk } from "./persist";
 import type { SmokingImportRow } from "./import/smokingInventoryXlsx";
@@ -56,23 +57,23 @@ function tryUpdateTransaction(
   input: { date: string; quantity: number; unitPrice: number; remarks: string },
 ): { ok: true; state: InventoryState } | { ok: false; message: string } {
   const qty = Math.floor(input.quantity);
-  if (qty <= 0) return { ok: false, message: "数量必须大于 0" };
+  if (qty <= 0) return { ok: false, message: t("qtyMustGtZero") };
 
   const tx = s.transactions.find((t) => t.id === id);
-  if (!tx) return { ok: false, message: "记录不存在" };
+  if (!tx) return { ok: false, message: t("recordNotFound") };
 
   const p = s.products.find((x) => x.id === tx.productId);
-  if (!p) return { ok: false, message: "商品不存在" };
+  if (!p) return { ok: false, message: t("productNotFound") };
 
   const oldContrib = tx.kind === "inbound" ? tx.quantity : -tx.quantity;
   const newContrib = tx.kind === "inbound" ? qty : -qty;
 
   if (tx.kind === "outbound") {
     const stockWithout = p.stock - oldContrib;
-    if (stockWithout < qty) return { ok: false, message: "库存不足" };
+    if (stockWithout < qty) return { ok: false, message: t("insufficientStock", { count: stockWithout }) };
   } else {
     const nextStock = p.stock - oldContrib + newContrib;
-    if (nextStock < 0) return { ok: false, message: "调整后库存不能为负" };
+    if (nextStock < 0) return { ok: false, message: t("stockCannotNegative") };
   }
 
   const totalAmount = Math.round(input.unitPrice * qty * 100) / 100;
@@ -234,7 +235,7 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
     ): { ok: true } | { ok: false; message: string } => {
       let out: { ok: true } | { ok: false; message: string } = {
         ok: false,
-        message: "保存失败",
+        message: t("saveFailed"),
       };
       setState((s) => {
         const r = tryUpdateTransaction(s, id, input);

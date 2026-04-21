@@ -4,8 +4,17 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
+    "dev": "npm run dev:zh",
+    "dev:zh": "vite",
+    "dev:en": "cross-env VITE_APP_LANG=en vite",
+    "build": "npm run build:web:zh",
+    "build:web:zh": "tsc && vite build",
+    "build:web:en": "cross-env VITE_APP_LANG=en tsc && cross-env VITE_APP_LANG=en vite build",
+    "dev:app:zh": "tauri dev --config src-tauri/tauri.conf.zh.json",
+    "dev:app:en": "tauri dev --config src-tauri/tauri.conf.en.json",
+    "build:app:zh": "tauri build --config src-tauri/tauri.conf.zh.json",
+    "build:app:en": "tauri build --config src-tauri/tauri.conf.en.json",
+    "build:all": "npm run build:app:zh && npm run build:app:en",
     "preview": "vite preview",
     "tauri": "tauri"
   },
@@ -14,18 +23,19 @@
     "@emotion/styled": "^11.14.1",
     "@mui/icons-material": "^9.0.0",
     "@mui/material": "^9.0.0",
-    "@tauri-apps/api": "^2",
-    "@tauri-apps/plugin-opener": "^2",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
+    "@tauri-apps/api": "^2.10.1",
+    "@tauri-apps/plugin-opener": "^2.5.3",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2",
-    "@types/react": "^19.1.8",
-    "@types/react-dom": "^19.1.6",
-    "@vitejs/plugin-react": "^4.6.0",
-    "typescript": "~5.8.3",
-    "vite": "^7.0.4"
+    "@tauri-apps/cli": "^2.10.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "cross-env": "^10.1.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.9"
   }
 }

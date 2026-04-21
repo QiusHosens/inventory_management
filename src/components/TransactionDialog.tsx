@@ -10,6 +10,7 @@ import {
 } from "@mui/material";
 import { useEffect, useState } from "react";
 import { toYmdAsiaShanghai } from "../dates";
+import { t } from "../i18n";
 import type { Transaction, TransactionKind } from "../types";
 import { stitch } from "../stitchTokens";
 
@@ -79,15 +80,15 @@ export function TransactionDialog({
     const qty = Number(quantity);
     const price = Number(unitPrice);
     if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-      setError("请选择有效日期");
+      setError(t("invalidDate"));
       return;
     }
     if (!Number.isFinite(qty) || qty <= 0) {
-      setError("请输入有效的数量");
+      setError(t("invalidQuantity"));
       return;
     }
     if (!Number.isFinite(price) || price < 0) {
-      setError("请输入有效的单价");
+      setError(t("invalidUnitPrice"));
       return;
     }
 
@@ -97,7 +98,7 @@ export function TransactionDialog({
         : currentStock;
 
     if (kind === "outbound" && qty > outboundLimit) {
-      setError(`库存不足（当前可用 ${outboundLimit} 件）`);
+      setError(t("insufficientStock", { count: outboundLimit }));
       return;
     }
 
@@ -106,7 +107,7 @@ export function TransactionDialog({
       editingTransaction?.kind === "inbound" &&
       currentStock - editingTransaction.quantity + qty < 0
     ) {
-      setError("调整后库存不能为负");
+      setError(t("stockCannotNegative"));
       return;
     }
 
@@ -124,8 +125,8 @@ export function TransactionDialog({
     onClose();
   };
 
-  const titleAdd = kind === "inbound" ? "添加入库" : "添加销售";
-  const titleEdit = kind === "inbound" ? "编辑入库" : "编辑销售";
+  const titleAdd = kind === "inbound" ? t("addInbound") : t("addSales");
+  const titleEdit = kind === "inbound" ? t("editInbound") : t("editSales");
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
@@ -137,7 +138,7 @@ export function TransactionDialog({
         <Stack spacing={2} sx={{ pt: 1 }}>
           {error ? <Alert severity="error">{error}</Alert> : null}
           <TextField
-            label="日期"
+            label={t("date")}
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
@@ -145,19 +146,19 @@ export function TransactionDialog({
             fullWidth
           />
           <TextField
-            label="数量"
+            label={t("quantity")}
             value={quantity}
             onChange={(e) => setQuantity(e.target.value)}
             fullWidth
           />
           <TextField
-            label="单价（元）"
+            label={t("unitPriceYuan")}
             value={unitPrice}
             onChange={(e) => setUnitPrice(e.target.value)}
             fullWidth
           />
           <TextField
-            label="备注"
+            label={t("remarks")}
             value={remarks}
             onChange={(e) => setRemarks(e.target.value)}
             fullWidth
@@ -168,7 +169,7 @@ export function TransactionDialog({
       </DialogContent>
       <DialogActions sx={{ px: 3, pb: 2 }}>
         <Button onClick={onClose} sx={{ color: stitch.outline }}>
-          取消
+          {t("cancel")}
         </Button>
         <Button
           variant="contained"
@@ -181,7 +182,7 @@ export function TransactionDialog({
             "&:hover": { bgcolor: stitch.primaryContainer, opacity: 0.9, boxShadow: "none" },
           }}
         >
-          保存
+          {t("save")}
         </Button>
       </DialogActions>
     </Dialog>

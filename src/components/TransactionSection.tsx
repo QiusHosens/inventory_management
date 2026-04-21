@@ -14,6 +14,7 @@ import {
 } from "@mui/material";
 import { useEffect, useMemo, useState } from "react";
 import { formatCny2 } from "../format";
+import { locale, t as tr } from "../i18n";
 import { formatDisplayDate } from "../metrics";
 import { useInventory } from "../InventoryContext";
 import { stitch } from "../stitchTokens";
@@ -36,7 +37,7 @@ function compareTx(a: Transaction, b: Transaction, key: SortKey): number {
     case "totalAmount":
       return a.totalAmount - b.totalAmount;
     case "remarks":
-      return a.remarks.localeCompare(b.remarks, "zh-CN");
+      return a.remarks.localeCompare(b.remarks, locale);
     default:
       return 0;
   }
@@ -160,7 +161,7 @@ export function TransactionSection({ productId }: { productId: string | null }) 
             sx={tabBtnSx(tab === 0)}
             startIcon={<StitchIcon name="login" sx={{ fontSize: 18 }} />}
           >
-            进项明细 (入库)
+            {tr("inboundDetails")}
           </Button>
           <Button
             variant="text"
@@ -171,7 +172,7 @@ export function TransactionSection({ productId }: { productId: string | null }) 
             sx={tabBtnSx(tab === 1)}
             startIcon={<StitchIcon name="logout" sx={{ fontSize: 18 }} />}
           >
-            销项明细 (销售)
+            {tr("salesDetails")}
           </Button>
         </Box>
         <Button
@@ -195,7 +196,7 @@ export function TransactionSection({ productId }: { productId: string | null }) 
             "&.Mui-disabled": { opacity: 0.5, color: stitch.onPrimaryContainer },
           }}
         >
-          {kind === "inbound" ? "添加入库" : "添加销售"}
+          {kind === "inbound" ? tr("addInbound") : tr("addSales")}
         </Button>
       </Box>
 
@@ -215,13 +216,13 @@ export function TransactionSection({ productId }: { productId: string | null }) 
           <TextField
             size="small"
             type="date"
-            label="开始日期"
+            label={tr("startDate")}
             value={filterFrom}
             onChange={(e) => setFilterFrom(e.target.value)}
             onFocus={() => setFilterFromFocused(true)}
             onBlur={() => setFilterFromFocused(false)}
             slotProps={{
-              htmlInput: { placeholder: "年/月/日" },
+              htmlInput: { placeholder: tr("ymdPlaceholder") },
               inputLabel: { shrink: true },
             }}
             sx={{
@@ -246,7 +247,7 @@ export function TransactionSection({ productId }: { productId: string | null }) 
                 color: stitch.outlineVariant,
               }}
             >
-              年/月/日
+              {tr("ymdPlaceholder")}
             </Typography>
           ) : null}
         </Box>
@@ -254,13 +255,13 @@ export function TransactionSection({ productId }: { productId: string | null }) 
           <TextField
             size="small"
             type="date"
-            label="结束日期"
+            label={tr("endDate")}
             value={filterTo}
             onChange={(e) => setFilterTo(e.target.value)}
             onFocus={() => setFilterToFocused(true)}
             onBlur={() => setFilterToFocused(false)}
             slotProps={{
-              htmlInput: { placeholder: "年/月/日" },
+              htmlInput: { placeholder: tr("ymdPlaceholder") },
               inputLabel: { shrink: true },
             }}
             sx={{
@@ -284,7 +285,7 @@ export function TransactionSection({ productId }: { productId: string | null }) 
                 color: stitch.outlineVariant,
               }}
             >
-              年/月/日
+              {tr("ymdPlaceholder")}
             </Typography>
           ) : null}
         </Box>
@@ -297,7 +298,7 @@ export function TransactionSection({ productId }: { productId: string | null }) 
           }}
           sx={{ borderColor: stitch.outlineVariant, color: stitch.outline }}
         >
-          清除日期
+          {tr("clearDate")}
         </Button>
       </Box>
 
@@ -335,32 +336,32 @@ export function TransactionSection({ productId }: { productId: string | null }) 
             >
               <TableCell sx={{ px: 1.5, width: "11%" }}>
                 <TableSortLabel {...sortProps("date")} sx={{ "& .MuiTableSortLabel-icon": { opacity: 0.6 } }}>
-                  日期
+                  {tr("date")}
                 </TableSortLabel>
               </TableCell>
-              <TableCell sx={{ px: 1.5, width: "20%" }}>商品名称</TableCell>
+              <TableCell sx={{ px: 1.5, width: "20%" }}>{tr("productName")}</TableCell>
               <TableCell align="right" sx={{ px: 1, width: "8%" }}>
                 <TableSortLabel {...sortProps("quantity")} sx={{ "& .MuiTableSortLabel-icon": { opacity: 0.6 } }}>
-                  数量
+                  {tr("quantity")}
                 </TableSortLabel>
               </TableCell>
               <TableCell align="right" sx={{ px: 1, width: "12%" }}>
                 <TableSortLabel {...sortProps("unitPrice")} sx={{ "& .MuiTableSortLabel-icon": { opacity: 0.6 } }}>
-                  单价
+                  {tr("price")}
                 </TableSortLabel>
               </TableCell>
               <TableCell align="right" sx={{ px: 1.5, width: "12%" }}>
                 <TableSortLabel {...sortProps("totalAmount")} sx={{ "& .MuiTableSortLabel-icon": { opacity: 0.6 } }}>
-                  总金额
+                  {tr("totalAmount")}
                 </TableSortLabel>
               </TableCell>
               <TableCell sx={{ px: 1.5, width: "31%" }}>
                 <TableSortLabel {...sortProps("remarks")} sx={{ "& .MuiTableSortLabel-icon": { opacity: 0.6 } }}>
-                  备注
+                  {tr("remarks")}
                 </TableSortLabel>
               </TableCell>
               <TableCell align="right" sx={{ px: 0.5, width: "6%" }}>
-                操作
+                {tr("actions")}
               </TableCell>
             </TableRow>
           </TableHead>
@@ -464,7 +465,7 @@ export function TransactionSection({ productId }: { productId: string | null }) 
                 <TableCell align="right" sx={{ px: 0.5, py: 0.5 }}>
                   <IconButton
                     size="small"
-                    aria-label="编辑"
+                    aria-label={tr("editAria")}
                     onClick={() => {
                       setEditingTx(t);
                       setDialogOpen(true);
@@ -483,7 +484,7 @@ export function TransactionSection({ productId }: { productId: string | null }) 
               <TableRow>
                 <TableCell colSpan={7} sx={{ border: "none" }}>
                   <Typography sx={{ py: 4, textAlign: "center", color: stitch.outline }}>
-                    {productId ? "暂无记录" : "请选择商品"}
+                    {productId ? tr("noRecords") : tr("selectProductFirst")}
                   </Typography>
                 </TableCell>
               </TableRow>
@@ -512,7 +513,7 @@ export function TransactionSection({ productId }: { productId: string | null }) 
             letterSpacing: "0.08em",
           }}
         >
-          共 {rows.length} 条记录
+          {tr("totalRecords", { count: rows.length })}
         </Typography>
         <Box sx={{ display: "flex", gap: 0.5, alignItems: "center" }}>
           <IconButton
@@ -526,7 +527,7 @@ export function TransactionSection({ productId }: { productId: string | null }) 
               "&:hover": { bgcolor: stitch.surfaceContainerLow },
               "&.Mui-disabled": { color: stitch.outlineVariant },
             }}
-            aria-label="上一页"
+            aria-label={tr("prevPageAria")}
           >
             <StitchIcon name="chevron_left" sx={{ fontSize: 18 }} />
           </IconButton>
@@ -556,7 +557,7 @@ export function TransactionSection({ productId }: { productId: string | null }) 
               "&:hover": { bgcolor: stitch.surfaceContainerLow },
               "&.Mui-disabled": { color: stitch.outlineVariant },
             }}
-            aria-label="下一页"
+            aria-label={tr("nextPageAria")}
           >
             <StitchIcon name="chevron_right" sx={{ fontSize: 18 }} />
           </IconButton>
@@ -576,7 +577,7 @@ export function TransactionSection({ productId }: { productId: string | null }) 
         currentStock={product?.stock ?? 0}
         editingTransaction={editingTx}
         onSubmit={(payload) => {
-          if (!productId) return { ok: false, message: "未选择商品" };
+          if (!productId) return { ok: false, message: tr("noProductSelected") };
           if (editingTx) {
             return updateTransaction(editingTx.id, {
               date: payload.date,

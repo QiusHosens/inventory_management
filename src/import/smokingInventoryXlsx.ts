@@ -1,5 +1,6 @@
 import * as XLSX from "xlsx";
 import { toYmdAsiaShanghai, ymdFromParts } from "../dates";
+import { t } from "../i18n";
 import type { TransactionKind } from "../types";
 
 /** 与「烟库存表」模板列一致（0-based，对应 Excel A–R） */
@@ -77,7 +78,12 @@ function looksLikeTemplateHeader(row: unknown[]): boolean {
   const a = row[COL_NAME];
   const b = row[COL_UNIT_COST];
   if (typeof a !== "string" || typeof b !== "string") return false;
-  return a.includes("商品名称") && b.includes("进价");
+  const left = a.toLowerCase();
+  const right = b.toLowerCase();
+  return (
+    (a.includes("商品名称") && b.includes("进价")) ||
+    (left.includes("product") && (right.includes("unit cost") || right.includes("cost")))
+  );
 }
 
 /**
@@ -87,7 +93,7 @@ function looksLikeTemplateHeader(row: unknown[]): boolean {
 export function parseSmokingInventoryXlsx(buffer: ArrayBuffer): SmokingImportRow[] {
   const wb = XLSX.read(buffer, { type: "array", cellDates: true });
   const sheetName = wb.SheetNames[0];
-  if (!sheetName) throw new Error("Excel 中没有工作表");
+  if (!sheetName) throw new Error(t("excelNoSheet"));
 
   const ws = wb.Sheets[sheetName];
   const raw = XLSX.utils.sheet_to_json(ws, {
@@ -96,11 +102,11 @@ export function parseSmokingInventoryXlsx(buffer: ArrayBuffer): SmokingImportRow
     raw: true,
   }) as unknown[][];
 
-  if (raw.length < 3) throw new Error("表格行数不足，至少需要表头、日期行和一行数据");
+  if (raw.length < 3) throw new Error(t("excelRowsNotEnough"));
 
   const header = padRow(raw[0] ?? [], COL_STOCK + 2);
   if (!looksLikeTemplateHeader(header)) {
-    throw new Error('未识别为「烟库存表」格式：首行应包含「商品名称」「商品单价（进价）」');
+    throw new Error(t("excelInvalidTemplate"));
   }
 
   const dateRow = padRow(raw[1] ?? [], COL_STOCK + 2);
@@ -128,7 +134,7 @@ export function parseSmokingInventoryXlsx(buffer: ArrayBuffer): SmokingImportRow
           dateYmd,
           quantity: qty,
           unitPrice: unitCost,
-          remarks: "烟库存表导入 · 进货",
+          remarks: t("importInboundRemark"),
         });
       }
     }
@@ -143,7 +149,7 @@ export function parseSmokingInventoryXlsx(buffer: ArrayBuffer): SmokingImportRow
           dateYmd,
           quantity: qty,
           unitPrice: retailPrice,
-          remarks: "烟库存表导入 · 销售",
+          remarks: t("importOutboundRemark"),
         });
       }
     }
@@ -159,7 +165,7 @@ export function parseSmokingInventoryXlsx(buffer: ArrayBuffer): SmokingImportRow
     out.push({ name, unitCost, retailPrice, stock, movements });
   }
 
-  if (out.length === 0) throw new Error("没有可导入的商品数据行");
+  if (out.length === 0) throw new Error(t("excelNoValidRows"));
 
   return out;
 }

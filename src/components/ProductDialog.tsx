@@ -8,6 +8,7 @@ import {
   TextField,
 } from "@mui/material";
 import { useEffect, useState } from "react";
+import { t } from "../i18n";
 import type { Product } from "../types";
 import { stitch } from "../stitchTokens";
 
@@ -63,29 +64,29 @@ export function ProductDialog({
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
       <DialogTitle sx={{ fontWeight: 800, color: stitch.onSurface }}>
-        {isEdit ? "编辑商品" : "添加商品"}
+        {isEdit ? t("editProduct") : t("addProduct")}
       </DialogTitle>
       <DialogContent>
         <Stack spacing={2} sx={{ pt: 1 }}>
-          <TextField label="名称" value={name} onChange={(e) => setName(e.target.value)} fullWidth />
+          <TextField label={t("name")} value={name} onChange={(e) => setName(e.target.value)} fullWidth />
           <TextField
-            label="零售价"
+            label={t("retailPrice")}
             value={retailPrice}
             onChange={(e) => setRetailPrice(e.target.value)}
             fullWidth
           />
           <TextField
-            label="单位成本"
+            label={t("unitCost")}
             value={unitCost}
             onChange={(e) => setUnitCost(e.target.value)}
             fullWidth
           />
-          <TextField label="当前库存" value={stock} onChange={(e) => setStock(e.target.value)} fullWidth />
+          <TextField label={t("currentStock")} value={stock} onChange={(e) => setStock(e.target.value)} fullWidth />
         </Stack>
       </DialogContent>
       <DialogActions sx={{ px: 3, pb: 2 }}>
         <Button onClick={onClose} sx={{ color: stitch.outline }}>
-          取消
+          {t("cancel")}
         </Button>
         <Button
           variant="contained"
@@ -98,7 +99,7 @@ export function ProductDialog({
             "&:hover": { bgcolor: stitch.primaryContainer, opacity: 0.9, boxShadow: "none" },
           }}
         >
-          保存
+          {t("save")}
         </Button>
       </DialogActions>
     </Dialog>

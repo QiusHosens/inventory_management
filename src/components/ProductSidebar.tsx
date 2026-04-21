@@ -13,6 +13,7 @@ import {
   Typography,
 } from "@mui/material";
 import { useMemo, useRef, useState, type ChangeEvent } from "react";
+import { t } from "../i18n";
 import { parseSmokingInventoryXlsx } from "../import/smokingInventoryXlsx";
 import { formatCny } from "../format";
 import { useInventory } from "../InventoryContext";
@@ -45,7 +46,7 @@ export function ProductSidebar({ onAddClick }: { onAddClick: () => void }) {
       const items = parseSmokingInventoryXlsx(buf);
       importSmokingInventory(items);
     } catch (err) {
-      alert(err instanceof Error ? err.message : "导入失败");
+      alert(err instanceof Error ? err.message : t("importFailed"));
     }
   };
 
@@ -80,7 +81,7 @@ export function ProductSidebar({ onAddClick }: { onAddClick: () => void }) {
               color: stitch.onSurface,
             }}
           >
-            商品列表
+            {t("productList")}
           </Typography>
           <Stack spacing={0} sx={{ flexDirection: "row", alignItems: "center", gap: 1 }}>
             <input
@@ -101,8 +102,8 @@ export function ProductSidebar({ onAddClick }: { onAddClick: () => void }) {
                 border: "1px solid rgba(0, 93, 170, 0.22)",
                 "&:hover": { bgcolor: stitch.surfaceContainerHigh },
               }}
-              aria-label="导入库存表 Excel"
-              title="导入库存表（.xlsx）"
+              aria-label={t("importInventoryExcelAria")}
+              title={t("importInventoryExcelTitle")}
             >
               <StitchIcon name="file_upload" sx={{ fontSize: 22, display: "block" }} />
             </IconButton>
@@ -116,7 +117,7 @@ export function ProductSidebar({ onAddClick }: { onAddClick: () => void }) {
                 boxShadow: 1,
                 "&:hover": { bgcolor: stitch.primaryContainer, opacity: 0.9 },
               }}
-              aria-label="添加商品"
+              aria-label={t("addProductAria")}
             >
               <StitchIcon name="add" sx={{ fontSize: 22, display: "block" }} />
             </IconButton>
@@ -126,7 +127,7 @@ export function ProductSidebar({ onAddClick }: { onAddClick: () => void }) {
           <TextField
             variant="standard"
             fullWidth
-            placeholder="搜索商品名称..."
+            placeholder={t("searchProductPlaceholder")}
             value={q}
             onChange={(e) => setQ(e.target.value)}
             slotProps={{
@@ -183,7 +184,7 @@ export function ProductSidebar({ onAddClick }: { onAddClick: () => void }) {
                   zIndex: 2,
                 }}
               >
-                商品名称
+                {t("productName")}
               </TableCell>
               <TableCell
                 align="right"
@@ -200,7 +201,7 @@ export function ProductSidebar({ onAddClick }: { onAddClick: () => void }) {
                   zIndex: 2,
                 }}
               >
-                价格
+                {t("price")}
               </TableCell>
               <TableCell
                 align="right"
@@ -217,7 +218,7 @@ export function ProductSidebar({ onAddClick }: { onAddClick: () => void }) {
                   zIndex: 2,
                 }}
               >
-                库存
+                {t("stock")}
               </TableCell>
             </TableRow>
           </TableHead>

@@ -1,5 +1,7 @@
 # 库存管理
 
+[English](./README.en.md)
+
 基于 **Tauri 2** + **React** + **TypeScript** + **Vite** 的桌面端库存应用，数据本地持久化。
 
 ## 环境要求
@@ -14,57 +16,68 @@
 npm install
 ```
 
-## 构建说明
+## 运行与构建
 
-### 仅前端（网页资源）
+### 开发模式
 
-生成 `dist/`，供 Tauri 引用或静态部署：
-
-```bash
-npm run build
-```
-
-本地预览构建结果：
+- 中文开发模式（默认）：
 
 ```bash
-npm run preview
+npm run dev:zh
 ```
 
-### 桌面应用（Tauri）
-
-开发模式（会启动 Vite 开发服务器并打开桌面窗口）：
+- 英文开发模式：
 
 ```bash
-npm run tauri dev
+npm run dev:en
 ```
 
-发布构建（安装包/可执行文件输出目录见终端提示，一般在 `src-tauri/target/release/bundle/`）：
+### 桌面开发模式（Tauri Dev）
+
+- 中文版桌面调试：
 
 ```bash
-npm run tauri build
+npm run dev:app:zh
 ```
 
-> 首次执行会下载 Rust 依赖，耗时较长；`beforeBuildCommand` 会自动执行 `npm run build` 生成前端资源。
-
-当前 `tauri.conf.json` 的打包目标**未包含 `msi`**（不使用 WiX），Windows 默认生成 **NSIS 安装包**（`.exe` 安装程序），可避免本机 `light.exe` 失败等问题。若在 **macOS / Linux** 上执行 `tauri build`，会为对应平台生成列表中的目标（如 `dmg`、`deb` 等）。
-
-### Windows：`failed to run ... WixTools...\light.exe`
-
-多为 **MSI（WiX）** 阶段失败。本项目已改为优先使用 **NSIS**，一般不再触发该步骤。
-
-若你自行把 `bundle.targets` 改回包含 **`msi`** 后仍报错，可依次尝试：
-
-1. 删除 Tauri 自带的 WiX 缓存目录后重新打包：  
-   `%LOCALAPPDATA%\tauri\WixTools314`（或资源管理器地址栏粘贴上述路径）
-2. 确认 `identifier` 为合法反向域名、**`productName` 尽量使用 ASCII**（WiX 对非英文产品名较敏感）；窗口标题仍可在应用内用中文。
-3. 使用详细日志排查：`npm run tauri build -- --verbose`
-
-仅需要可执行文件、不要安装包时，可使用：
+- 英文版桌面调试：
 
 ```bash
-npm run tauri build -- --no-bundle
+npm run dev:app:en
 ```
 
-## 推荐 IDE
+### 仅构建前端
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+- 中文资源（默认）：
+
+```bash
+npm run build:web:zh
+```
+
+- 英文资源：
+
+```bash
+npm run build:web:en
+```
+
+### 构建桌面应用（Tauri）
+
+- 中文版应用：
+
+```bash
+npm run build:app:zh
+```
+
+- 英文版应用：
+
+```bash
+npm run build:app:en
+```
+
+- 一次构建中英文两个版本：
+
+```bash
+npm run build:all
+```
+
+构建产物默认输出到 `src-tauri/target/release/bundle/`（具体以终端输出为准）。
