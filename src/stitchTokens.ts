@@ -1,0 +1,31 @@
+/** 与 stitch / code.html 中 tailwind.extend.colors 一致 */
+export const stitch = {
+  background: "#f8f9ff",
+  surface: "#f8f9ff",
+  surfaceContainerLow: "#eff4ff",
+  surfaceContainerLowest: "#ffffff",
+  surfaceContainer: "#e5eeff",
+  surfaceContainerHigh: "#dce9ff",
+  surfaceContainerHighest: "#d3e4fe",
+  surfaceDim: "#cbdbf5",
+  outlineVariant: "#c0c7d6",
+  outline: "#707785",
+  onSurface: "#0b1c30",
+  onSurfaceVariant: "#404753",
+  primary: "#005daa",
+  primaryContainer: "#0075d5",
+  onPrimaryContainer: "#fefcff",
+  onPrimary: "#ffffff",
+  secondary: "#266d00",
+  secondaryContainer: "#85fa51",
+  onSecondaryContainer: "#287100",
+  error: "#ba1a1a",
+  errorContainer: "#ffdad6",
+  onErrorContainer: "#93000a",
+  tertiaryFixed: "#ffddb0",
+  onTertiaryFixed: "#281800",
+  onTertiaryFixedVariant: "#614000",
+  inverseOnSurface: "#eaf1ff",
+} as const;
+
+export type StitchPalette = typeof stitch;
